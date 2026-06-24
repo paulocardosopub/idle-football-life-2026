@@ -1,28 +1,19 @@
-# Pirates of the Abyss
+# Idle Football Life 2026 — protótipo 3D
 
-Idle RPG naval em português, criado para navegador e celular. O jogo salva automaticamente no próprio dispositivo e pode ser instalado como aplicativo quando aberto por um servidor web.
+Fatia vertical jogável de um Idle RPG de futebol em português. Inclui treino idle em campo 3D, partida automática assistível, três câmeras, placar e eventos ao vivo, recompensas, estamina, saúde, descanso e academia.
 
-**[Jogar agora no navegador](https://paulocardosopub.github.io/piratesofabyss/)**
+## Jogar pelo GitHub Pages
 
-## Como abrir
+1. Crie um repositório público no GitHub.
+2. Envie `index.html`, `styles.css`, `game.js`, `.nojekyll` e a pasta `.github`.
+3. Abra **Settings → Pages** no repositório.
+4. Em **Build and deployment**, escolha **GitHub Actions**.
+5. Abra a aba **Actions** e aguarde a publicação terminar.
 
-Você pode abrir `index.html` diretamente ou iniciar um servidor local nesta pasta:
+O endereço será parecido com `https://seu-usuario.github.io/nome-do-repositorio/`.
 
-```powershell
-python -m http.server 4173
-```
+## Abrir localmente
 
-Depois, acesse `http://localhost:4173`.
+Sirva esta pasta com um servidor local (por exemplo, `python -m http.server 4173`) e abra `http://localhost:4173`.
 
-## Controles
-
-- **Iniciar / Pausar:** controla o combate automático.
-- **Desafiar boss:** libera após 100 vitórias na região.
-- **Resetar navio:** restaura a vida e reinicia o combate sem apagar progresso.
-- **Ícones de skill:** toque para ligar ou desligar o lançamento automático.
-- **Comércio:** compre ou venda materiais usando Ouro, com confirmação de cada transação.
-- **Frota:** compre 21 navios em cinco tiers usando nível, Ouro, Madeira e materiais especiais; navios comprados ficam disponíveis permanentemente.
-- **Encontros:** enfrente pescadores, comerciantes, contrabandistas, piratas, marinha, fantasmas e criaturas com atributos e recompensas diferentes.
-- **Animais clicáveis:** toque em pássaros, peixes, tubarões e no Kraken para receber 10, 20, 30 ou 100 de Comida.
-- **Progresso offline:** rende 10% do combate ativo, com limite máximo de 24 horas.
-- **Menu inferior:** acesse estaleiro, mapas, recursos e estatísticas sem interromper o combate.
+O protótipo usa Three.js por CDN e salva o progresso no armazenamento local do navegador.
