@@ -1,193 +1,224 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#07110d" />
-  <title>Idle Football Life 2026</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-:root{--bg:#07100c;--panel:#111a16;--panel2:#17221c;--line:rgba(255,255,255,.09);--muted:#84918a;--lime:#d5ff3f;--green:#78e648;--white:#f3f7f4;--orange:#ffb54d}*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--white);font-family:Inter,system-ui,sans-serif}button{font:inherit}body{overflow-x:hidden}#app{min-height:100vh;display:grid;grid-template-columns:150px 1fr;grid-template-rows:72px 1fr}.topbar{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;padding:0 30px;border-bottom:1px solid var(--line);background:rgba(7,16,12,.94);z-index:5}.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font:700 19px 'Barlow Condensed',sans-serif;letter-spacing:.4px}.brand b{color:var(--lime)}.brand-ball{width:28px;height:28px;display:grid;place-items:center;background:var(--lime);color:#11200c;clip-path:polygon(50% 0,95% 25%,95% 75%,50% 100%,5% 75%,5% 25%)}.resources{display:flex;align-items:center;gap:24px}.resources>div{display:flex;gap:7px;align-items:baseline}.resources span,.resources small{font-size:10px;color:var(--muted);letter-spacing:1px}.resources strong{font-size:14px}.profile-chip{display:flex;align-items:center;gap:9px;background:#17211c;border:1px solid var(--line);color:#fff;border-radius:9px;padding:6px 12px 6px 6px;text-align:left;cursor:pointer}.profile-chip .avatar{display:grid;place-items:center;width:32px;height:32px;border-radius:7px;background:linear-gradient(145deg,#d4fc3c,#519d27);color:#10200b;font-weight:800;font-size:11px}.profile-chip b,.profile-chip small{display:block}.profile-chip small{margin-top:2px}.profile-chip i{color:var(--lime);font-style:normal}.sidebar{grid-row:2;display:flex;flex-direction:column;padding:22px 12px;border-right:1px solid var(--line);background:#09130e}.nav-item{display:flex;align-items:center;gap:11px;width:100%;border:0;background:transparent;color:#829088;padding:12px 13px;margin-bottom:4px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer}.nav-item span{font-size:17px;width:20px}.nav-item:hover,.nav-item.active{color:#fff;background:#18231d}.nav-item.active{box-shadow:inset 3px 0 var(--lime)}.nav-spacer{flex:1}.season-card{background:#121e17;border:1px solid var(--line);border-radius:10px;padding:12px}.season-card small,.season-card span{display:block;font-size:8px;color:var(--muted)}.season-card b{display:block;font:700 11px 'Barlow Condensed';margin:4px 0 8px}.season-card div{height:3px;background:#253129}.season-card i{display:block;width:42%;height:100%;background:var(--lime)}.season-card span{margin-top:8px;line-height:1.4}main{min-width:0;padding:18px 22px 26px;background:radial-gradient(circle at 55% 20%,#14261a 0,transparent 32%),var(--bg)}.hero-card{height:min(52vw,490px);min-height:420px;position:relative;border:1px solid rgba(255,255,255,.13);border-radius:15px;overflow:hidden;background:#152c1a;box-shadow:0 20px 60px #0008}#gameCanvas{width:100%;height:100%;display:block}.stadium-wash{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(4,9,6,.88) 0%,rgba(4,9,6,.34) 42%,transparent 68%),linear-gradient(0deg,rgba(3,7,5,.42),transparent 50%)}.scene-top{position:absolute;left:20px;right:20px;top:18px;display:flex;justify-content:space-between}.live-pill{display:flex;align-items:center;gap:8px;background:#09110ddd;border:1px solid var(--line);border-radius:7px;padding:8px 12px;font-size:9px;font-weight:700;letter-spacing:1.4px}.live-pill i{width:6px;height:6px;background:var(--lime);border-radius:50%;box-shadow:0 0 9px var(--lime);animation:pulse 1.2s infinite}.camera-controls{display:flex;background:#09110dbd;border:1px solid var(--line);border-radius:7px;padding:3px}.camera{border:0;background:transparent;color:#819086;font-size:8px;font-weight:700;padding:7px 10px;border-radius:4px;cursor:pointer}.camera.active{background:#33433a;color:#fff}.hero-copy{position:absolute;left:34px;bottom:34px;max-width:475px}.eyebrow{color:var(--lime);font-size:9px;font-weight:700;letter-spacing:1.7px}.hero-copy h1{font:800 clamp(37px,4.2vw,67px)/.87 'Barlow Condensed';text-transform:uppercase;margin:11px 0 16px;letter-spacing:-1px}.hero-copy h1 span{color:var(--lime)}.hero-copy>p:not(.eyebrow){color:#b7c0ba;font-size:12px;line-height:1.6;max-width:420px}.training-gains{display:flex;gap:17px;font:700 10px 'Barlow Condensed';margin:18px 0}.training-gains span{padding-right:16px;border-right:1px solid var(--line)}.training-gains span:last-child{border:0}.training-gains i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--orange);margin-right:5px}.primary{border:0;border-radius:7px;background:var(--lime);color:#162109;font-size:10px;font-weight:800;letter-spacing:.6px;padding:12px 18px;cursor:pointer;box-shadow:0 7px 25px #cfff3230}.primary:hover{filter:brightness(1.08)}.primary span{margin-right:7px}.quality{position:absolute;right:20px;bottom:18px;display:flex;align-items:center;gap:8px;background:#09110db8;border:1px solid var(--line);border-radius:6px;padding:7px 9px}.quality span{font:800 11px 'Barlow Condensed';color:var(--lime)}.quality b,.quality small{font-size:7px;letter-spacing:.8px}.quality small{color:var(--muted)}.match-score{position:absolute;top:22px;left:50%;transform:translateX(-50%);display:flex;align-items:stretch;background:#07100de8;border:1px solid #ffffff20;border-radius:8px;overflow:hidden;min-width:370px}.match-score>div{display:flex;align-items:center;gap:14px;padding:10px 16px}.match-score span{font:700 12px 'Barlow Condensed';letter-spacing:.5px}.match-score b{font:800 25px 'Barlow Condensed';color:var(--lime)}.match-score em{font-style:normal;text-align:center;background:var(--lime);color:#15200c;padding:8px 15px}.match-score em strong,.match-score em small{display:block}.match-score em strong{font:800 16px 'Barlow Condensed'}.match-score em small{font-size:6px;font-weight:800}.match-overlay{position:absolute;left:28px;bottom:28px;max-width:520px}.match-overlay h2{font:800 32px/1 'Barlow Condensed';text-transform:uppercase;margin:8px 0 18px}.match-actions{display:flex;gap:8px}.ghost{border:1px solid #ffffff2b;background:#0a120dcc;color:#fff;border-radius:7px;padding:11px 16px;font-size:9px;font-weight:700;cursor:pointer}.dashboard{display:grid;grid-template-columns:1.05fr 1fr .9fr;gap:12px;margin-top:12px}.dashboard article{background:linear-gradient(145deg,#131e18,#0f1814);border:1px solid var(--line);border-radius:11px;padding:17px;min-width:0}.card-head{display:flex;align-items:flex-start;justify-content:space-between}.card-head small{font-size:8px;color:var(--muted);font-weight:700;letter-spacing:1px}.card-head h2{font:700 19px 'Barlow Condensed';margin:3px 0 0}.rating{width:41px;height:41px;border:2px solid var(--lime);border-radius:50%;display:grid;place-items:center;font:800 16px 'Barlow Condensed';line-height:.6}.rating small{font-size:6px}.club-line{display:flex;align-items:center;gap:10px;margin:14px 0}.club-crest{display:grid;place-items:center;width:31px;height:36px;background:#cf2e32;clip-path:polygon(8% 0,92% 0,100% 70%,50% 100%,0 70%);font:800 10px 'Barlow Condensed'}.club-line b,.club-line small{display:block;font-size:10px}.club-line small{font-size:8px;color:var(--muted);margin-top:3px}.form{margin-left:auto;color:var(--green);font-size:7px;font-weight:700}.stat{margin-top:9px}.stat label{display:flex;justify-content:space-between;font-size:8px;color:#adb7b0;margin-bottom:5px}.stat label b{color:#fff}.stat>div{height:4px;background:#27332c;border-radius:3px;overflow:hidden}.stat i{display:block;height:100%;background:var(--lime)}.stat.health i{background:#67d973}.mini-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:15px}.mini-stats div{background:#19251e;border-radius:6px;padding:8px}.mini-stats small,.mini-stats b,.mini-stats span{display:block}.mini-stats small{font-size:6px;color:var(--muted)}.mini-stats b{font:800 16px 'Barlow Condensed';margin-top:3px}.mini-stats span{font-size:6px;color:var(--green)}.date{text-align:center;background:#1c2921;border-radius:6px;padding:6px 9px;color:var(--lime);font:800 10px 'Barlow Condensed'}.date small{display:block;font-size:7px;color:#fff}.fixture{display:flex;align-items:center;justify-content:space-around;text-align:center;margin:13px 0}.fixture>div{display:grid;justify-items:center;gap:3px}.fixture b{font-size:9px}.fixture small{font-size:6px;color:var(--muted)}.fixture em{font:800 15px 'Barlow Condensed';font-style:normal;color:var(--muted)}.club-crest.red{background:#b92129}.club-crest.blue{background:#225ea8}.readiness{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:10px 0;font-size:7px;color:#aab5ae}.readiness i{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--green)}.readiness b{color:var(--lime)}.wide{width:100%}.more{border:0;background:transparent;color:var(--muted)}.routine{display:flex;width:100%;align-items:center;gap:9px;background:transparent;color:#fff;border:0;border-top:1px solid var(--line);padding:10px 2px;text-align:left;cursor:pointer}.routine:hover{background:#ffffff05}.routine-icon{display:grid;place-items:center;width:29px;height:29px;border-radius:7px}.purple{background:#704dbc}.orange{background:#ad612e}.cyan{background:#287d82}.routine b,.routine small{display:block;font-size:9px}.routine small{font-size:7px;color:var(--muted);margin-top:2px}.routine strong{margin-left:auto;font-size:8px;color:var(--muted)}footer{display:grid;grid-template-columns:auto 1fr minmax(100px,240px) auto;align-items:center;gap:13px;margin-top:13px;padding:11px 17px;background:#111b16;border:1px solid var(--line);border-radius:9px;font-size:8px}footer span{color:var(--lime);font-weight:700}footer>div{height:4px;background:#29352e}footer i{display:block;height:100%;background:var(--lime)}.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,15px);z-index:20;background:#f1f7f2;color:#101813;padding:11px 17px;border-radius:7px;font-size:11px;font-weight:700;opacity:0;pointer-events:none;transition:.25s}.toast.show{opacity:1;transform:translate(-50%,0)}.hidden{display:none!important}.modal{position:fixed;inset:0;z-index:30;display:grid;place-items:center;background:#020604cc;backdrop-filter:blur(10px)}.modal-card{width:min(92vw,510px);background:linear-gradient(145deg,#17251c,#0c1510);border:1px solid #ffffff20;border-radius:15px;padding:32px;text-align:center;box-shadow:0 30px 90px #000}.modal-card>small{color:var(--lime);letter-spacing:2px;font-size:9px}.modal-card h2{font:800 52px 'Barlow Condensed';margin:8px 0}.final-score{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:13px;padding:16px;border-block:1px solid var(--line);font:700 13px 'Barlow Condensed'}.final-score b{font-size:26px;color:var(--lime)}.modal-card p{font-size:11px;color:var(--muted)}.rewards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:20px 0}.rewards div{background:#1b2920;padding:13px;border-radius:7px}.rewards small,.rewards b{display:block}.rewards small{color:var(--muted);font-size:7px}.rewards b{margin-top:5px;font:800 18px 'Barlow Condensed'}@keyframes pulse{50%{opacity:.25;transform:scale(.7)}}@media(max-width:1000px){#app{grid-template-columns:72px 1fr}.sidebar{padding-inline:8px}.nav-item{justify-content:center}.nav-item:not(.active){font-size:0}.nav-item span{font-size:18px}.season-card{display:none}.dashboard{grid-template-columns:1fr 1fr}.agenda-card{grid-column:1/-1}.hero-copy h1{font-size:44px}}@media(max-width:680px){#app{display:block}.topbar{height:62px;padding:0 12px}.brand span:last-child{display:none}.resources{gap:10px}.resources>div:nth-child(2),.resources>div:nth-child(3){display:none}.sidebar{position:fixed;left:8px;right:8px;bottom:8px;height:56px;z-index:10;display:flex;flex-direction:row;padding:5px;background:#0c1711ee;border:1px solid var(--line);border-radius:12px}.nav-item{margin:0;padding:5px;flex:1}.nav-item span{font-size:16px}.nav-item.active{box-shadow:inset 0 -3px var(--lime)}.nav-spacer{display:none}main{padding:10px 10px 76px}.hero-card{height:540px}.stadium-wash{background:linear-gradient(0deg,#050a07df 0,transparent 75%)}.hero-copy{left:18px;right:18px;bottom:25px}.hero-copy h1{font-size:39px}.hero-copy>p:not(.eyebrow){font-size:10px}.scene-top{left:12px;right:12px}.camera-controls{display:none}.quality{display:none}.dashboard{grid-template-columns:1fr}.agenda-card{grid-column:auto}.match-score{min-width:auto;width:calc(100% - 30px);top:70px}.match-score>div{padding:8px;gap:6px;flex:1}.match-score span{font-size:9px}.match-overlay{left:17px;right:17px}.match-overlay h2{font-size:26px}footer{display:none}}
-
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#071b2d">
+  <meta name="description" content="Pirates of the Abyss — Idle RPG Naval">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css?v=7">
+  <title>Pirates of the Abyss</title>
 </head>
 <body>
-  <div id="app">
+  <div class="app-shell" id="app">
     <header class="topbar">
-      <a class="brand" href="#" aria-label="Idle Football Life 2026">
-        <span class="brand-ball">●</span>
-        <span>IDLE FOOTBALL <b>LIFE 2026</b></span>
-      </a>
-      <div class="resources" aria-label="Recursos do jogador">
-        <div><span>R$</span><strong id="money">1.250</strong></div>
-        <div><span>XP</span><strong id="xp">120</strong></div>
-        <div><span>FAMA</span><strong id="fame">8</strong></div>
-        <button class="profile-chip" id="profileButton"><span class="avatar">JP</span><span><b id="playerShortName">J. Prado</b><small>NÍVEL <i id="level">1</i></small></span></button>
+      <button class="brand" data-screen-target="home" aria-label="Ir para o combate">
+        <span class="brand-mark" aria-hidden="true">☠</span>
+        <span><strong>Pirates</strong><small>of the Abyss</small></span>
+      </button>
+      <div class="top-resources" id="top-resources" aria-label="Todos os recursos disponíveis"></div>
+      <div class="pirate-level" title="Nível do pirata">
+        <span>NÍVEL</span><strong id="top-level">1</strong>
       </div>
     </header>
 
-    <nav class="sidebar" aria-label="Menu principal">
-      <button class="nav-item active" data-page="inicio"><span>⌂</span>Início</button>
-      <button class="nav-item" data-page="jogador"><span>♙</span>Jogador</button>
-      <button class="nav-item" data-page="treinos"><span>↗</span>Treinos</button>
-      <button class="nav-item" data-page="partidas"><span>◉</span>Partidas</button>
-      <button class="nav-item" data-page="cidade"><span>▦</span>Cidade</button>
-      <div class="nav-spacer"></div>
-      <div class="season-card"><small>TEMPORADA 2026</small><b>JORNADA 3 / 18</b><div><i></i></div><span>Próximo marco: Profissional</span></div>
-    </nav>
+    <main class="main-content">
+      <section class="screen active" id="screen-home" aria-labelledby="home-title">
+        <h1 class="sr-only" id="home-title">Combate naval</h1>
+        <div class="battle-stage" id="battle-stage">
+          <canvas id="sea-canvas" aria-label="Duelo naval automático. Toque nos animais para obter Comida."></canvas>
+          <div class="wildlife-hint" aria-hidden="true">⌖ TOQUE NOS ANIMAIS • COMIDA BÔNUS</div>
+          <div class="scene-vignette"></div>
 
-    <main>
-      <section class="hero-card">
-        <canvas id="gameCanvas" aria-label="Campo de futebol em 3D"></canvas>
-        <div class="stadium-wash"></div>
-        <div class="scene-top">
-          <div class="live-pill"><i></i><span id="sceneMode">TREINO AO VIVO</span></div>
-          <div class="camera-controls" role="group" aria-label="Câmeras">
-            <button class="camera active" data-camera="tv">TV</button>
-            <button class="camera" data-camera="campo">CAMPO</button>
-            <button class="camera" data-camera="jogador">JOGADOR</button>
+          <div class="region-badge">
+            <span class="eyebrow">REGIÃO ATUAL</span>
+            <strong id="scene-region">Costa dos Náufragos</strong>
+            <span id="scene-weather">Brisa costeira</span>
           </div>
+
+          <div class="enemy-panel battle-hud">
+            <div class="hud-line"><span id="enemy-kind">PIRATA</span><strong id="enemy-level">NV. 1</strong></div>
+            <h2 id="enemy-name">Saqueador da Costa</h2>
+            <div class="health-bar enemy-health"><i id="enemy-health-fill"></i></div>
+            <div class="health-numbers" id="enemy-health-text">80 / 80</div>
+          </div>
+
+          <div class="player-panel battle-hud">
+            <div class="hud-line"><span>SEU NAVIO</span><strong id="ship-level-badge">NV. 1</strong></div>
+            <h2 id="ship-name">Bote Armado</h2>
+            <div class="health-bar player-health"><i id="player-health-fill"></i></div>
+            <div class="health-numbers" id="player-health-text">140 / 140</div>
+          </div>
+
+          <div class="combat-state" id="combat-state">
+            <span class="state-dot"></span><strong>PRONTO PARA NAVEGAR</strong>
+          </div>
+
+          <div class="skill-dock" id="skill-dock" aria-label="Skills automáticas"></div>
         </div>
 
-        <div class="match-score hidden" id="matchScore">
-          <div><span>VILA NOVA</span><b id="homeScore">0</b></div>
-          <em><strong id="matchClock">00:00</strong><small>1º TEMPO</small></em>
-          <div><b id="awayScore">0</b><span>ATLÉTICO SUL</span></div>
-        </div>
+        <div class="dashboard-grid">
+          <article class="card progression-card">
+            <div class="card-heading">
+              <div><span class="eyebrow">CAÇADA REGIONAL</span><h2 id="progress-title">O boss aguarda</h2></div>
+              <strong class="progress-count" id="kill-progress-text">0 / 100</strong>
+            </div>
+            <div class="boss-progress"><i id="boss-progress-fill"></i></div>
+            <div class="boss-row">
+              <div class="boss-portrait" id="boss-portrait">☠</div>
+              <div><span class="eyebrow">BOSS DA REGIÃO</span><strong id="boss-name">Capitão Barba de Ferro</strong><small id="boss-status">Derrote 100 inimigos para desafiar</small></div>
+              <button class="button boss-button" id="boss-button" disabled>Desafiar boss</button>
+            </div>
+          </article>
 
-        <div class="hero-copy" id="trainingOverlay">
-          <p class="eyebrow">CENTRO DE TREINAMENTO · GOIÂNIA</p>
-          <h1>O próximo lance<br><span>muda sua carreira.</span></h1>
-          <p id="trainingText">Treino de finalização em andamento. Cada chute gera experiência e prepara você para a próxima partida.</p>
-          <div class="training-gains"><span>+<b id="sessionXp">0</b> XP</span><span>+ R$ <b id="sessionMoney">0</b></span><span><i></i> ESTAMINA <b id="staminaInline">86</b>%</span></div>
-          <button class="primary" id="toggleTraining"><span>Ⅱ</span> PAUSAR TREINO</button>
-        </div>
+          <article class="card controls-card">
+            <div class="metric-grid">
+              <div><span>DANO</span><strong id="metric-damage">0</strong></div>
+              <div><span>DPS</span><strong id="metric-dps">0</strong></div>
+              <div><span>VELOCIDADE</span><strong id="metric-speed">0</strong></div>
+              <div><span>VIDA MÁX.</span><strong id="metric-hp">0</strong></div>
+            </div>
+            <div class="control-row">
+              <button class="button primary" id="start-button">▶ Iniciar</button>
+              <button class="button" id="pause-button" disabled>Ⅱ Pausar</button>
+              <button class="button subtle" id="reset-button">↻ Resetar navio</button>
+            </div>
+          </article>
 
-        <div class="match-overlay hidden" id="matchOverlay">
-          <p class="eyebrow" id="matchEventType">ATAQUE PERIGOSO</p>
-          <h2 id="matchEvent">Seu time troca passes no meio-campo.</h2>
-          <div class="match-actions"><button class="primary" id="speedMatch">2× VELOCIDADE</button><button class="ghost" id="skipMatch">SIMULAR ATÉ O FIM</button></div>
-        </div>
+          <article class="card captain-card">
+            <div class="captain-avatar" aria-hidden="true"><span>☠</span></div>
+            <div class="captain-info">
+              <span class="eyebrow">CAPITÃO DA FROTA</span>
+              <h2>Capitão Abissal</h2>
+              <div class="xp-line"><span id="xp-text">0 / 100 XP</span><strong id="pirate-level-text">Nível 1</strong></div>
+              <div class="xp-bar"><i id="xp-fill"></i></div>
+            </div>
+          </article>
 
-        <div class="quality"><span>3D</span><b>QUALIDADE ALTA</b><small>60 FPS</small></div>
+          <article class="card log-card">
+            <div class="card-heading compact"><div><span class="eyebrow">DIÁRIO DE BORDO</span><h2>Últimos eventos</h2></div><span class="live-pill">AO VIVO</span></div>
+            <ol id="battle-log" class="battle-log" aria-live="polite"></ol>
+          </article>
+        </div>
       </section>
 
-      <section class="dashboard">
-        <article class="player-card">
-          <div class="card-head"><div><small>SEU JOGADOR</small><h2 id="playerName">João Prado</h2></div><span class="rating">62<small>GER</small></span></div>
-          <div class="club-line"><span class="club-crest">VN</span><div><b>Vila Nova FC</b><small>Atacante · Brasil 🇧🇷</small></div><span class="form">↗ BOA FASE</span></div>
-          <div class="stat"><label><span>Estamina</span><b id="staminaLabel">86/100</b></label><div><i id="staminaBar" style="width:86%"></i></div></div>
-          <div class="stat health"><label><span>Saúde</span><b id="healthLabel">94/100</b></label><div><i id="healthBar" style="width:94%"></i></div></div>
-          <div class="mini-stats"><div><small>FINALIZAÇÃO</small><b>64</b><span>+2</span></div><div><small>VELOCIDADE</small><b>68</b><span>+1</span></div><div><small>FOCO</small><b>72</b><span>ALTO</span></div></div>
-        </article>
-
-        <article class="next-card">
-          <div class="card-head"><div><small>PRÓXIMA PARTIDA</small><h2>Campeonato Estadual</h2></div><span class="date">HOJE<small>19:30</small></span></div>
-          <div class="fixture"><div><span class="club-crest red">VN</span><b>Vila Nova</b><small>VOCÊ</small></div><em>X</em><div><span class="club-crest blue">AS</span><b>Atlético Sul</b><small>FORÇA 65</small></div></div>
-          <div class="readiness"><span><i></i> Você está pronto para jogar</span><b>+ R$ 850</b></div>
-          <button class="primary wide" id="playMatch">▶ ASSISTIR PARTIDA EM 3D</button>
-        </article>
-
-        <article class="agenda-card">
-          <div class="card-head"><div><small>HOJE</small><h2>Sua rotina</h2></div><button class="more">•••</button></div>
-          <button class="routine" data-action="sleep"><span class="routine-icon purple">☾</span><span><b>Dormir</b><small>Recupera 35 de estamina</small></span><strong>8h</strong></button>
-          <button class="routine" data-action="gym"><span class="routine-icon orange">↟</span><span><b>Academia</b><small>+12 saúde · - R$ 80</small></span><strong>1h</strong></button>
-          <button class="routine" data-action="city"><span class="routine-icon cyan">⌁</span><span><b>Explorar cidade</b><small>Eventos e oportunidades</small></span><strong>→</strong></button>
-        </article>
+      <section class="screen" id="screen-upgrades" aria-labelledby="upgrades-title">
+        <div class="page-heading">
+          <div><span class="eyebrow">ESTALEIRO DO ABISMO</span><h1 id="upgrades-title">Navios e Upgrades</h1><p>Evolua sua embarcação, equipe artefatos e domine águas mais perigosas.</p></div>
+          <div class="power-seal"><span>PODER NAVAL</span><strong id="naval-power">0</strong></div>
+        </div>
+        <div class="section-tabs" role="tablist" aria-label="Seções do estaleiro">
+          <button class="active" data-upgrade-tab="improvements">Melhorias</button>
+          <button data-upgrade-tab="fleet">Frota</button>
+          <button data-upgrade-tab="equipment">Equipamentos</button>
+          <button data-upgrade-tab="skills">Skills</button>
+        </div>
+        <div class="upgrade-section active" id="upgrade-improvements">
+          <div class="current-ship-banner">
+            <div class="mini-ship" aria-hidden="true"><canvas id="yard-ship-canvas" class="mini-ship-canvas"></canvas></div>
+            <div><span class="eyebrow">NAVIO ATUAL</span><h2 id="yard-ship-name">Bote Armado</h2><p id="yard-ship-tier">Tier 1 • Embarcação pirata</p></div>
+            <div class="ship-stat-row" id="yard-ship-stats"></div>
+          </div>
+          <div class="upgrade-grid" id="upgrade-grid"></div>
+        </div>
+        <div class="upgrade-section" id="upgrade-fleet">
+          <div class="fleet-overview">
+            <div><span>NAVIOS COMPRADOS</span><strong><b id="fleet-owned-count">1</b> / <b id="fleet-total-count">21</b></strong></div>
+            <p id="fleet-next-goal">Suba de nível, acumule Ouro e Madeira e expanda sua frota.</p>
+            <span class="fleet-rule">Upgrades, equipamentos, recursos e XP são preservados ao trocar de navio.</span>
+          </div>
+          <div class="fleet-grid" id="fleet-grid"></div>
+        </div>
+        <div class="upgrade-section" id="upgrade-equipment"><div class="equipment-grid" id="equipment-grid"></div></div>
+        <div class="upgrade-section" id="upgrade-skills"><div class="skills-grid" id="skills-grid"></div></div>
       </section>
 
-      <footer><span>PRÓXIMO OBJETIVO</span><b>Marque 3 gols para chamar a atenção do olheiro</b><div><i style="width:33%"></i></div><strong>1 / 3</strong></footer>
+      <section class="screen" id="screen-maps" aria-labelledby="maps-title">
+        <div class="page-heading">
+          <div><span class="eyebrow">CARTA NÁUTICA</span><h1 id="maps-title">Mapas</h1><p>Retorne a regiões antigas para buscar os materiais certos.</p></div>
+          <div class="map-counter"><strong id="maps-unlocked">1</strong><span>de 10 regiões</span></div>
+        </div>
+        <div class="maps-grid" id="maps-grid"></div>
+      </section>
+
+      <section class="screen" id="screen-resources" aria-labelledby="resources-title">
+        <div class="page-heading">
+          <div><span class="eyebrow">PORÃO DO NAVIO</span><h1 id="resources-title">Recursos</h1><p>Cada material tem uma função real na evolução da sua frota.</p></div>
+          <div class="cargo-total"><span>CARGA TOTAL</span><strong id="cargo-total">0</strong></div>
+        </div>
+        <div class="rarity-legend"><span class="common">Comum</span><span class="uncommon">Incomum</span><span class="rare">Raro</span><span class="epic">Épico</span><span class="legendary">Lendário</span></div>
+        <div class="resources-grid" id="resources-grid"></div>
+      </section>
+
+      <section class="screen" id="screen-trade" aria-labelledby="trade-title">
+        <div class="page-heading">
+          <div><span class="eyebrow">MERCADO DO PORTO</span><h1 id="trade-title">Comércio</h1><p>Compre o material que falta ou venda excedentes — o mar ainda oferece os melhores preços.</p></div>
+          <div class="trade-wallet"><span>SALDO DISPONÍVEL</span><strong id="trade-gold">0 Ouro</strong></div>
+        </div>
+        <div class="trade-notice"><span>⚖</span><p><strong>Mercado equilibrado</strong> • O preço de venda é sempre menor que o de compra. Use o comércio para emergências e continue explorando mapas para obter o melhor rendimento.</p></div>
+        <div class="trade-grid" id="trade-grid"></div>
+      </section>
+
+      <section class="screen" id="screen-stats" aria-labelledby="stats-title">
+        <div class="page-heading">
+          <div><span class="eyebrow">LIVRO DO CAPITÃO</span><h1 id="stats-title">Estatísticas</h1><p>O retrato completo da sua jornada pelos mares.</p></div>
+          <div class="rank-medallion"><span>POSTO</span><strong id="captain-rank">Marujo</strong></div>
+        </div>
+        <div class="stats-layout">
+          <article class="card stats-card"><span class="eyebrow">COMBATE</span><div class="stats-list" id="combat-stats"></div></article>
+          <article class="card stats-card"><span class="eyebrow">PROGRESSÃO</span><div class="stats-list" id="progression-stats"></div></article>
+          <article class="card stats-card wide"><span class="eyebrow">CARREIRA</span><div class="career-grid" id="career-stats"></div></article>
+        </div>
+        <div class="danger-zone">
+          <div><strong>Novo começo</strong><span>Apaga todo o progresso salvo neste dispositivo.</span></div>
+          <button class="button danger" id="wipe-button">Apagar progresso</button>
+        </div>
+      </section>
     </main>
+
+    <nav class="bottom-nav" aria-label="Navegação principal">
+      <button class="active" data-screen-target="home"><span>⚔</span><strong>Combate</strong></button>
+      <button data-screen-target="upgrades"><span>⚒</span><strong>Navio</strong></button>
+      <button data-screen-target="maps"><span>⌖</span><strong>Mapas</strong></button>
+      <button data-screen-target="resources"><span>◆</span><strong>Recursos</strong></button>
+      <button data-screen-target="trade"><span>⚖</span><strong>Comércio</strong></button>
+      <button data-screen-target="stats"><span>▥</span><strong>Estatísticas</strong></button>
+    </nav>
   </div>
 
-  <div class="toast" id="toast" role="status"></div>
-  <div class="modal hidden" id="resultModal">
-    <div class="modal-card"><small>FIM DE JOGO</small><h2 id="resultTitle">VITÓRIA!</h2><div class="final-score"><span>VILA NOVA</span><b id="finalScore">2 — 1</b><span>ATLÉTICO SUL</span></div><p id="resultSummary">Uma atuação segura diante da torcida.</p><div class="rewards"><div><small>NOTA</small><b id="matchRating">7,4</b></div><div><small>XP</small><b id="matchXp">+120</b></div><div><small>PRÊMIO</small><b id="matchMoney">+ R$ 850</b></div></div><button class="primary wide" id="closeResult">CONTINUAR CARREIRA</button></div>
+  <div class="toast-region" id="toast-region" aria-live="polite"></div>
+
+  <div class="modal-backdrop hidden" id="offline-modal" role="dialog" aria-modal="true" aria-labelledby="offline-title">
+    <div class="modal treasure-modal">
+      <div class="modal-icon">☾</div>
+      <span class="eyebrow">PROGRESSO IDLE</span>
+      <h2 id="offline-title">A frota trabalhou por você</h2>
+      <p id="offline-time">Enquanto esteve fora...</p>
+      <div class="offline-rewards" id="offline-rewards"></div>
+      <button class="button primary" id="offline-close">Recolher recompensas</button>
+    </div>
   </div>
 
-  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js"}}</script>
-  <script type="module">
-import * as THREE from 'three';
+  <div class="modal-backdrop hidden" id="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+    <div class="modal">
+      <span class="eyebrow">CONFIRMAÇÃO</span><h2 id="confirm-title">Apagar todo o progresso?</h2>
+      <p>Essa ação remove navios, recursos, mapas e upgrades salvos neste dispositivo.</p>
+      <div class="modal-actions"><button class="button" id="confirm-cancel">Cancelar</button><button class="button danger" id="confirm-wipe">Apagar tudo</button></div>
+    </div>
+  </div>
 
-const $ = (s) => document.querySelector(s);
-const state = JSON.parse(localStorage.getItem('ifl2026-state') || 'null') || {money:1250,xp:120,fame:8,stamina:86,health:94,training:true,sessionXp:0,sessionMoney:0};
-let mode='training',matchTime=0,matchSpeed=1,home=0,away=0,lastEvent=-1;
-const save=()=>localStorage.setItem('ifl2026-state',JSON.stringify(state));
-const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-const fmt=(v)=>Math.floor(v).toLocaleString('pt-BR');
+  <div class="modal-backdrop hidden" id="trade-modal" role="dialog" aria-modal="true" aria-labelledby="trade-modal-title">
+    <div class="modal trade-confirm-modal">
+      <div class="modal-icon" id="trade-modal-icon">⚖</div>
+      <span class="eyebrow">CONFIRMAR TRANSAÇÃO</span>
+      <h2 id="trade-modal-title">Confirmar comércio?</h2>
+      <div class="trade-summary" id="trade-summary"></div>
+      <p id="trade-modal-message">Confira os valores antes de concluir.</p>
+      <div class="modal-actions"><button class="button" id="trade-cancel">Cancelar</button><button class="button primary" id="trade-confirm">Confirmar</button></div>
+    </div>
+  </div>
 
-function updateUI(){
-  $('#money').textContent=fmt(state.money); $('#xp').textContent=fmt(state.xp); $('#fame').textContent=fmt(state.fame);
-  $('#staminaLabel').textContent=`${Math.floor(state.stamina)}/100`; $('#staminaInline').textContent=Math.floor(state.stamina); $('#staminaBar').style.width=`${state.stamina}%`;
-  $('#healthLabel').textContent=`${Math.floor(state.health)}/100`; $('#healthBar').style.width=`${state.health}%`;
-  $('#sessionXp').textContent=state.sessionXp; $('#sessionMoney').textContent=state.sessionMoney;
-  $('#toggleTraining').innerHTML=state.training?'<span>Ⅱ</span> PAUSAR TREINO':'<span>▶</span> RETOMAR TREINO';
-}
-function toast(text){const t=$('#toast');t.textContent=text;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
-
-const renderer=new THREE.WebGLRenderer({canvas:$('#gameCanvas'),antialias:true,alpha:false});
-renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;
-const scene=new THREE.Scene();scene.background=new THREE.Color(0x101b18);scene.fog=new THREE.Fog(0x101b18,38,105);
-const camera=new THREE.PerspectiveCamera(38,1,.1,200);camera.position.set(24,18,32);
-scene.add(new THREE.HemisphereLight(0xbce9ff,0x18311c,2.2));
-const sun=new THREE.DirectionalLight(0xffffff,3);sun.position.set(-16,28,14);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);scene.add(sun);
-
-const world=new THREE.Group();scene.add(world);
-const field=new THREE.Mesh(new THREE.PlaneGeometry(68,105),new THREE.MeshStandardMaterial({color:0x1f7436,roughness:.92}));field.rotation.x=-Math.PI/2;field.receiveShadow=true;world.add(field);
-for(let i=-5;i<=5;i++){const stripe=new THREE.Mesh(new THREE.PlaneGeometry(68,9.45),new THREE.MeshBasicMaterial({color:i%2?0x257d3c:0x1f7135,transparent:true,opacity:.42}));stripe.rotation.x=-Math.PI/2;stripe.position.set(0,.012,i*9.5);world.add(stripe)}
-const lineMat=new THREE.LineBasicMaterial({color:0xe7f2df});
-function line(points,loop=false){const g=new THREE.BufferGeometry().setFromPoints(points.map(([x,z])=>new THREE.Vector3(x,.04,z)));const l=loop?new THREE.LineLoop(g,lineMat):new THREE.Line(g,lineMat);world.add(l)}
-line([[-34,-52.5],[34,-52.5],[34,52.5],[-34,52.5]],true);line([[-34,0],[34,0]]);
-const circlePts=[];for(let i=0;i<64;i++){const a=i/64*Math.PI*2;circlePts.push([9.15*Math.cos(a),9.15*Math.sin(a)])}line(circlePts,true);
-line([[-20,-52.5],[-20,-36],[20,-36],[20,-52.5]]);line([[-20,52.5],[-20,36],[20,36],[20,52.5]]);
-function goal(z,rot=0){const m=new THREE.MeshStandardMaterial({color:0xf4f4ee,roughness:.5});const g=new THREE.Group();const post=new THREE.CylinderGeometry(.12,.12,7.4,8);for(const x of [-3.65,3.65]){const p=new THREE.Mesh(post,m);p.position.set(x,3.7,0);p.castShadow=true;g.add(p)}const bar=new THREE.Mesh(new THREE.CylinderGeometry(.12,.12,7.3,8),m);bar.rotation.z=Math.PI/2;bar.position.y=7.4;g.add(bar);g.position.z=z;g.rotation.y=rot;world.add(g)}goal(-52.5);goal(52.5,Math.PI);
-function stadium(){const mat=new THREE.MeshStandardMaterial({color:0x26332f,roughness:.8});for(const z of [-62,62]){const s=new THREE.Mesh(new THREE.BoxGeometry(78,9,11),mat);s.position.set(0,3,z);world.add(s)}for(const x of [-45,45]){const s=new THREE.Mesh(new THREE.BoxGeometry(11,9,112),mat);s.position.set(x,3,0);world.add(s)}for(const p of [[-39,14,-54],[39,14,-54],[-39,14,54],[39,14,54]]){const lamp=new THREE.PointLight(0xd9f4ff,55,60,1.5);lamp.position.set(...p);world.add(lamp)}}stadium();
-
-function makePlayer(color,accent=0xffffff){const g=new THREE.Group();const skin=new THREE.MeshStandardMaterial({color:0xb87449,roughness:.8});const kit=new THREE.MeshStandardMaterial({color,roughness:.65});const shorts=new THREE.MeshStandardMaterial({color:accent,roughness:.7});const head=new THREE.Mesh(new THREE.SphereGeometry(.34,14,10),skin);head.position.y=2.25;head.castShadow=true;g.add(head);const torso=new THREE.Mesh(new THREE.CapsuleGeometry(.36,.72,5,10),kit);torso.position.y=1.45;torso.castShadow=true;g.add(torso);for(const x of [-.2,.2]){const leg=new THREE.Mesh(new THREE.CapsuleGeometry(.105,.58,3,7),shorts);leg.position.set(x,.55,0);leg.castShadow=true;g.add(leg)}g.userData={phase:Math.random()*6,baseX:0,baseZ:0};world.add(g);return g}
-const hero=makePlayer(0xb81e2b,0xffffff);hero.scale.setScalar(1.12);hero.position.set(-5,0,-12);
-const team=[],opponents=[];for(let i=0;i<7;i++){const p=makePlayer(0xb81e2b,0xffffff);p.position.set((i%4-1.5)*12,0,(Math.floor(i/4)*22)-2);team.push(p);const o=makePlayer(0x235fa8,0x142943);o.position.set((i%4-1.5)*12+5,0,(Math.floor(i/4)*-22)+4);opponents.push(o)}
-const ball=new THREE.Mesh(new THREE.SphereGeometry(.32,18,12),new THREE.MeshStandardMaterial({color:0xf6f3e9,roughness:.5}));ball.castShadow=true;ball.position.set(-2,.35,-9);world.add(ball);
-const shadow=new THREE.Mesh(new THREE.CircleGeometry(.44,16),new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.3}));shadow.rotation.x=-Math.PI/2;shadow.position.y=.025;world.add(shadow);
-
-const clock=new THREE.Clock();let shotT=0,cameraMode='tv',lastTick=0;
-function resize(){const c=$('#gameCanvas'),w=c.clientWidth,h=c.clientHeight;if(c.width!==w*renderer.getPixelRatio()||c.height!==h*renderer.getPixelRatio()){renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}}
-function setCamera(t){cameraMode=t;document.querySelectorAll('.camera').forEach(b=>b.classList.toggle('active',b.dataset.camera===t))}
-document.querySelectorAll('.camera').forEach(b=>b.onclick=()=>setCamera(b.dataset.camera));
-
-const matchEvents=[
-  [8,'POSSE DE BOLA','Seu time começa tocando com paciência.'],[17,'BOA JOGADA','Você domina, gira e encontra espaço.'],[25,'CHANCE CLARA','Chute colocado no canto!'],[36,'PRESSÃO RIVAL','A defesa afasta o cruzamento perigoso.'],[45,'INTERVALO','Tudo igual no primeiro tempo.'],[58,'GOL!','Você aparece entre os zagueiros e manda para a rede!'],[72,'CONTRA-ATAQUE','Velocidade pela ponta e passe em profundidade.'],[84,'DEFESAÇA','O goleiro salva o empate.'],[90,'APITO FINAL','A torcida comemora uma grande atuação.']
-];
-function startMatch(){if(state.stamina<20){toast('Você precisa descansar antes da partida.');return}mode='match';state.training=false;matchTime=0;matchSpeed=1;home=0;away=0;lastEvent=-1;$('#trainingOverlay').classList.add('hidden');$('#matchOverlay').classList.remove('hidden');$('#matchScore').classList.remove('hidden');$('#sceneMode').textContent='PARTIDA AO VIVO';$('#homeScore').textContent=0;$('#awayScore').textContent=0;setCamera('tv');toast('A bola está rolando!')}
-function endMatch(){mode='result';home=Math.max(home,1);state.stamina=clamp(state.stamina-24,0,100);state.health=clamp(state.health-5,0,100);const won=home>away,earned=won?850:520,xp=won?140:95;state.money+=earned;state.xp+=xp;state.fame+=won?2:1;save();updateUI();$('#finalScore').textContent=`${home} — ${away}`;$('#resultTitle').textContent=won?'VITÓRIA!':home===away?'EMPATE':'FIM DE JOGO';$('#resultSummary').textContent=home>away?'Uma atuação decisiva diante da torcida.':'Uma partida disputada até o último minuto.';$('#matchRating').textContent=home>away?'7,8':'6,9';$('#matchXp').textContent=`+${xp}`;$('#matchMoney').textContent=`+ R$ ${earned}`;$('#resultModal').classList.remove('hidden')}
-function resetScene(){mode='training';state.training=true;$('#trainingOverlay').classList.remove('hidden');$('#matchOverlay').classList.add('hidden');$('#matchScore').classList.add('hidden');$('#sceneMode').textContent='TREINO AO VIVO';$('#resultModal').classList.add('hidden');setCamera('tv');updateUI()}
-
-function animate(){requestAnimationFrame(animate);resize();const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;
-  if(mode==='training'){
-    shotT=(shotT+dt*(state.training?1:0))%4;const phase=shotT/4;hero.position.set(-7+phase*11,0,-15+Math.sin(phase*Math.PI)*2);hero.rotation.y=.15;ball.position.set(hero.position.x+1.2,.32+Math.abs(Math.sin(phase*12))*.3,hero.position.z+1.6);if(phase>.72){const f=(phase-.72)/.28;ball.position.set(2+f*10,.35+Math.sin(f*Math.PI)*3,-12-f*32)}
-    if(state.training&&performance.now()-lastTick>3000&&state.stamina>0){state.xp+=3;state.money+=12;state.sessionXp+=3;state.sessionMoney+=12;state.stamina=clamp(state.stamina-.6,0,100);lastTick=performance.now();save();updateUI()}
-    team.forEach((p,i)=>{p.visible=i<3;p.position.set(5+i*5,0,-4+i*5)});opponents.forEach(p=>p.visible=false);
-  }else if(mode==='match'){
-    matchTime+=dt*1.65*matchSpeed;const minute=Math.min(90,Math.floor(matchTime));$('#matchClock').textContent=`${String(minute).padStart(2,'0')}:${String(Math.floor((matchTime%1)*60)).padStart(2,'0')}`;
-    team.forEach((p,i)=>{p.visible=true;p.position.x=Math.sin(t*.45+i)*23+(i%3-1)*5;p.position.z=Math.cos(t*.32+i*1.7)*35-6});opponents.forEach((p,i)=>{p.visible=true;p.position.x=Math.sin(t*.4+i+1)*22;p.position.z=Math.cos(t*.3+i*1.4)*34+7});hero.position.x=Math.sin(t*.6)*18;hero.position.z=Math.cos(t*.46)*31;ball.position.lerp(new THREE.Vector3(Math.sin(t*.75)*24,.34+Math.abs(Math.sin(t*5))*.25,Math.cos(t*.55)*40),.055);shadow.position.set(ball.position.x,.025,ball.position.z);
-    const idx=matchEvents.findIndex(e=>minute<=e[0]);const current=idx<0?matchEvents.length-1:idx;if(current!==lastEvent){lastEvent=current;const e=matchEvents[current];$('#matchEventType').textContent=e[1];$('#matchEvent').textContent=e[2];if(e[0]===58&&home===0){home=1;$('#homeScore').textContent=home}if(e[0]===36&&away===0&&Math.random()>.45){away=1;$('#awayScore').textContent=away}if(e[0]===84&&Math.random()>.5){home++;$('#homeScore').textContent=home}}
-    if(matchTime>=90)endMatch();
-  }
-  shadow.position.x=ball.position.x;shadow.position.z=ball.position.z;
-  [...team,...opponents,hero].forEach(p=>{p.children.slice(2).forEach((leg,j)=>leg.rotation.x=Math.sin(t*5+p.userData.phase+j*Math.PI)*.38)});
-  const target=mode==='match'?ball.position:hero.position;
-  if(cameraMode==='tv')camera.position.lerp(new THREE.Vector3(35,27,42),.025);else if(cameraMode==='campo')camera.position.lerp(new THREE.Vector3(target.x+8,5,target.z+13),.04);else camera.position.lerp(new THREE.Vector3(hero.position.x+3.5,3.4,hero.position.z+6),.06);
-  camera.lookAt(target.x,1,target.z);renderer.render(scene,camera)
-}
-
-$('#toggleTraining').onclick=()=>{state.training=!state.training;toast(state.training?'Treino retomado. Vamos!':'Treino pausado.');updateUI();save()};
-$('#playMatch').onclick=startMatch;$('#speedMatch').onclick=()=>{matchSpeed=matchSpeed===1?2:1;$('#speedMatch').textContent=matchSpeed===2?'1× VELOCIDADE':'2× VELOCIDADE'};$('#skipMatch').onclick=()=>{matchTime=89.8};$('#closeResult').onclick=resetScene;
-document.querySelectorAll('.routine').forEach(b=>b.onclick=()=>{if(b.dataset.action==='sleep'){state.stamina=clamp(state.stamina+35,0,100);toast('Boa noite de sono: +35 estamina.')}else if(b.dataset.action==='gym'){if(state.money<80){toast('R$ insuficiente para a academia.');return}state.money-=80;state.health=clamp(state.health+12,0,100);toast('Treino regenerativo: +12 saúde.')}else toast('A cidade será expandida no próximo capítulo.');save();updateUI()});
-document.querySelectorAll('.nav-item').forEach(b=>b.onclick=()=>{document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));b.classList.add('active');if(b.dataset.page==='partidas')startMatch();else if(b.dataset.page==='treinos'){if(mode!=='training')resetScene();toast('Centro de treinamento aberto.')}else if(b.dataset.page!=='inicio')toast('Este setor entra no próximo capítulo da carreira.')});
-updateUI();animate();
-
-</script>
+  <script src="game.js?v=7"></script>
 </body>
 </html>
-
